@@ -135,7 +135,7 @@ function GalleryThumb({
     <button
       type="button"
       onClick={onClick}
-      className="group relative h-full w-full overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-river focus-visible:ring-offset-2"
+      className="group relative h-full w-full overflow-hidden rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-river focus-visible:ring-offset-2"
       aria-label={`Otvori: ${item.alt}`}
     >
       <Image
@@ -143,12 +143,15 @@ function GalleryThumb({
         alt={item.alt}
         fill
         sizes="(max-width: 768px) 50vw, 25vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        className="object-cover transition-transform duration-900 ease-luxe group-hover:scale-[1.08]"
       />
-      <div className="absolute inset-0 bg-forest-deep/0 transition-colors duration-300 group-hover:bg-forest-deep/20" />
+      {/* caption gradient reveals on hover */}
+      <div className="absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-forest-deep/80 via-forest-deep/10 to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+        <span className="text-sm font-medium text-cream">{item.alt}</span>
+      </div>
       {item.kind === "video" && (
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 backdrop-blur-md transition group-hover:scale-110">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 backdrop-blur-md transition duration-500 group-hover:scale-110">
             <Play className="ml-0.5 h-6 w-6 fill-white text-white" />
           </span>
         </span>

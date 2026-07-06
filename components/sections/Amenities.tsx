@@ -16,13 +16,15 @@ export function Amenities() {
           <RevealItem
             key={title}
             as="article"
-            className="group flex flex-col items-start rounded-2xl border border-forest/10 bg-cream p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-river/30 hover:shadow-md"
+            className="group relative flex flex-col items-start overflow-hidden rounded-3xl border border-forest/10 bg-cream p-6 transition-all duration-500 ease-luxe hover:-translate-y-1.5 hover:border-river/20 hover:shadow-luxe"
           >
-            <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-forest/5 text-river transition-colors duration-300 group-hover:bg-river group-hover:text-white">
-              <Icon className="h-6 w-6" />
+            {/* soft wash that fades in on hover */}
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-river/[0.04] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <span className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-forest/[0.06] text-river transition-all duration-500 ease-luxe group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-river group-hover:text-white">
+              <Icon className="h-6 w-6" strokeWidth={1.6} />
             </span>
-            <h3 className="font-serif text-lg text-forest">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-forest/60">
+            <h3 className="relative font-serif text-lg text-forest">{title}</h3>
+            <p className="relative mt-1.5 text-sm leading-relaxed text-forest/60">
               {description}
             </p>
           </RevealItem>

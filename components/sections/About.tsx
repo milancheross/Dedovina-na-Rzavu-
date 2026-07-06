@@ -4,6 +4,7 @@ import { Waves, Droplets, Trees, VolumeX } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/common/Container";
 import { Reveal } from "@/components/common/Reveal";
+import { Parallax } from "@/components/common/Parallax";
 
 const highlights = [
   { icon: Waves, label: "Privatna plaža" },
@@ -19,15 +20,17 @@ export function About() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Image */}
           <Reveal direction="right" className="order-2 lg:order-1">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl">
-              <Image
-                src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=70"
-                alt="Kuća za odmor Dedovina na Rzavu okružena zelenilom pored reke"
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-              />
-              <div className="absolute bottom-5 left-5 rounded-2xl bg-cream/90 px-5 py-3 shadow-lg backdrop-blur">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-luxe-lg">
+              <Parallax distance={44} className="absolute inset-0">
+                <Image
+                  src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=70"
+                  alt="Kuća za odmor Dedovina na Rzavu okružena zelenilom pored reke"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="scale-[1.18] object-cover"
+                />
+              </Parallax>
+              <div className="absolute bottom-5 left-5 z-10 rounded-2xl bg-cream/90 px-5 py-3 shadow-lg backdrop-blur">
                 <p className="font-serif text-2xl text-forest">1952</p>
                 <p className="text-xs uppercase tracking-widest text-river">
                   Porodično nasleđe

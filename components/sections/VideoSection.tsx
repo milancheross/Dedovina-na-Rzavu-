@@ -26,8 +26,13 @@ export function VideoSection() {
           </h2>
         </Reveal>
 
-        <Reveal>
-          <div className="relative aspect-video overflow-hidden rounded-3xl bg-forest-deep shadow-2xl">
+        <Reveal className="relative">
+          {/* ambient gradient glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-10 -inset-y-8 -z-10 rounded-[3rem] bg-[radial-gradient(60%_60%_at_50%_50%,hsl(var(--accent)/0.22),transparent_70%)] blur-2xl"
+          />
+          <div className="relative aspect-video overflow-hidden rounded-3xl bg-forest-deep shadow-luxe-lg">
             {playing ? (
               <video
                 className="h-full w-full object-cover"

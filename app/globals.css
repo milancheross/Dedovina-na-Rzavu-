@@ -64,6 +64,16 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Serif display headings — refined optical sizing */
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
   }
 
   /* Consistent, on-brand focus outline */
@@ -72,12 +82,121 @@
   }
 
   ::selection {
-    @apply bg-river/30 text-forest;
+    @apply bg-river/25 text-forest;
+  }
+
+  /* Slim, on-brand scrollbar (desktop) */
+  @media (pointer: fine) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--muted-foreground) / 0.3);
+      border-radius: 9999px;
+    }
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Editorial eyebrow — hairline + spaced caps */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-river;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-river/50;
+  }
+
+  /* Luxury soft shadows */
+  .shadow-luxe {
+    box-shadow:
+      0 2px 8px -2px hsl(149 31% 20% / 0.08),
+      0 18px 40px -12px hsl(149 31% 20% / 0.16);
+  }
+  .shadow-luxe-lg {
+    box-shadow:
+      0 4px 12px -2px hsl(149 31% 20% / 0.1),
+      0 40px 80px -20px hsl(149 31% 20% / 0.28);
+  }
+
+  /* Ken Burns — very slow cinematic zoom for hero media */
+  .animate-slow-zoom {
+    animation: slow-zoom 28s ease-out forwards;
+  }
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1.04);
+    }
+    to {
+      transform: scale(1.16);
+    }
+  }
+
+  /* Gentle floating loop for the scroll indicator */
+  .animate-float {
+    animation: float 2.6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(7px);
+    }
+  }
+
+  /* Seamless marquee (duplicated track scrolls by 50%) */
+  .animate-marquee {
+    animation: marquee 46s linear infinite;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Shimmer for image loading placeholders */
+  .shimmer {
+    background: linear-gradient(
+      100deg,
+      hsl(var(--muted)) 30%,
+      hsl(var(--secondary)) 50%,
+      hsl(var(--muted)) 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slow-zoom,
+    .animate-float,
+    .animate-marquee,
+    .shimmer {
+      animation: none !important;
+    }
   }
 }

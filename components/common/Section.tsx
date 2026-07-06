@@ -32,22 +32,18 @@ export function Section({
   const header = (eyebrow || title || description) && (
     <Reveal
       className={cn(
-        "mb-12 flex flex-col gap-4 md:mb-16",
+        "mb-14 flex flex-col gap-5 md:mb-20",
         align === "center" ? "items-center text-center" : "items-start",
       )}
     >
-      {eyebrow && (
-        <span className="text-xs font-semibold uppercase tracking-[0.25em] text-river">
-          {eyebrow}
-        </span>
-      )}
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       {title && (
-        <h2 className="max-w-2xl font-serif text-4xl leading-[1.1] text-forest sm:text-5xl">
+        <h2 className="max-w-2xl text-balance font-serif text-4xl leading-[1.08] text-forest sm:text-5xl lg:text-6xl">
           {title}
         </h2>
       )}
       {description && (
-        <p className="max-w-2xl text-lg leading-relaxed text-forest/70">
+        <p className="max-w-2xl text-pretty text-lg leading-relaxed text-forest/70">
           {description}
         </p>
       )}
@@ -57,7 +53,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("scroll-mt-24 py-20 md:py-28", className)}
+      className={cn("scroll-mt-24 py-24 md:py-32", className)}
       {...props}
     >
       {contained ? (

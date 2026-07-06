@@ -10,6 +10,7 @@ import {
   Mail,
   ShieldCheck,
   Tag,
+  AlertCircle,
 } from "lucide-react";
 
 import { cn, toDateValue } from "@/lib/utils";
@@ -118,7 +119,28 @@ export function Booking() {
               ))}
             </ul>
 
-            <div className="mt-10 flex flex-col gap-3 border-t border-cream/15 pt-8 sm:flex-row sm:gap-6">
+            {/* Social proof */}
+            <div className="mt-10 flex items-center gap-4">
+              <div className="flex -space-x-3" aria-hidden="true">
+                {["MN", "AP", "SM", "JR"].map((it, i) => (
+                  <span
+                    key={it}
+                    className={cn(
+                      "flex h-10 w-10 items-center justify-center rounded-full border-2 border-forest text-xs font-semibold text-cream",
+                      i % 2 === 0 ? "bg-river" : "bg-wood",
+                    )}
+                  >
+                    {it}
+                  </span>
+                ))}
+              </div>
+              <p className="text-sm text-cream/80">
+                <span className="font-semibold text-cream">5.0 ★</span> — parovi
+                nas biraju iznova
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 border-t border-cream/15 pt-8 sm:flex-row sm:gap-6">
               <a
                 href={siteConfig.contact.phoneHref}
                 className="flex items-center gap-3 text-cream/85 transition hover:text-cream"
@@ -271,7 +293,23 @@ export function Booking() {
                     )}
                   </Button>
 
-                  <p className="text-center text-xs text-forest/50">
+                  {/* Trust indicators */}
+                  <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-forest/60">
+                    <li className="flex items-center gap-1.5">
+                      <ShieldCheck className="h-4 w-4 text-river" />
+                      Bez avansa
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="h-4 w-4 text-river" />
+                      Odgovor za 24h
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Tag className="h-4 w-4 text-river" />
+                      Najbolja cena
+                    </li>
+                  </ul>
+
+                  <p className="text-center text-xs text-forest/45">
                     Slanjem prihvatate da vas kontaktiramo u vezi sa
                     rezervacijom.
                   </p>
@@ -301,7 +339,11 @@ function Field({
       <Label htmlFor={id}>{label}</Label>
       {children}
       {error && (
-        <p className={cn("text-xs font-medium text-destructive")} role="alert">
+        <p
+          className="flex items-center gap-1.5 text-xs font-medium text-destructive duration-300 animate-in fade-in slide-in-from-top-1"
+          role="alert"
+        >
+          <AlertCircle className="h-3.5 w-3.5" />
           {error}
         </p>
       )}

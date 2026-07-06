@@ -80,6 +80,12 @@ const config: Config = {
         "13": "3.25rem",
         "18": "4.5rem",
       },
+      transitionTimingFunction: {
+        luxe: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      transitionDuration: {
+        "900": "900ms",
+      },
       fontFamily: {
         serif: ["var(--font-cormorant)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

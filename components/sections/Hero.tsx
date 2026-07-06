@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ChevronDown } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { BookingWidget } from "./BookingWidget";
+import { HeroParticles } from "./HeroParticles";
 
 /**
  * Fullscreen hero with a muted, looping drone video, a dark gradient overlay
@@ -62,27 +62,36 @@ export function Hero() {
       ref={root}
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden"
     >
-      {/* Background drone video */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=60"
-        aria-hidden="true"
-      >
-        <source
-          src="https://cdn.coverr.co/videos/coverr-a-river-in-the-forest-1584/1080p.mp4"
-          type="video/mp4"
-        />
-      </video>
+      {/* Background drone video with slow cinematic zoom (Ken Burns) */}
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <video
+          className="animate-slow-zoom absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=60"
+        >
+          <source
+            src="https://cdn.coverr.co/videos/coverr-a-river-in-the-forest-1584/1080p.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </div>
 
-      {/* Dark gradient overlay */}
+      {/* Dynamic, layered overlay — top/bottom scrims for legibility + a soft
+          vignette that gives depth and keeps the drone footage cinematic */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-forest-deep/70 via-forest-deep/35 to-forest-deep/85"
+        className="absolute inset-0 bg-gradient-to-b from-forest-deep/75 via-forest-deep/25 to-forest-deep/90"
         aria-hidden="true"
       />
+      <div
+        className="absolute inset-0 [background:radial-gradient(120%_80%_at_50%_30%,transparent_40%,hsl(var(--foreground)/0.45)_100%)]"
+        aria-hidden="true"
+      />
+
+      {/* Ambient pollen/dust particles */}
+      <HeroParticles />
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-10 pt-28 sm:px-8 lg:pb-40">
@@ -127,13 +136,18 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
+      {/* Floating scroll indicator */}
       <Link
         href="#o-nama"
         aria-label="Skrolujte nadole"
-        className="hero-scroll absolute bottom-2 left-1/2 z-10 hidden -translate-x-1/2 text-cream/70 lg:block"
+        className="hero-scroll group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
       >
-        <ChevronDown className="h-6 w-6 animate-bounce" />
+        <span className="text-[0.65rem] uppercase tracking-[0.35em] text-cream/60 transition-colors group-hover:text-cream">
+          Skrolujte
+        </span>
+        <span className="relative flex h-10 w-6 justify-center rounded-full border border-cream/40 p-1">
+          <span className="animate-float h-2 w-1 rounded-full bg-cream/80" />
+        </span>
       </Link>
     </section>
   );

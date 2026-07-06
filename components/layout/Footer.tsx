@@ -18,7 +18,26 @@ export function Footer() {
 
   return (
     <footer className="bg-forest-deep text-cream/80">
-      <Container size="wide" className="py-16">
+      <Container size="wide" className="py-20">
+        {/* Editorial masthead */}
+        <div className="mb-16 border-b border-cream/10 pb-14 text-center">
+          <p className="eyebrow justify-center !text-river-light">
+            Est. {siteConfig.established}
+          </p>
+          <p className="mt-6 font-serif text-5xl leading-[0.95] text-cream sm:text-7xl lg:text-[5.5rem]">
+            Dedovina na Rzavu
+          </p>
+          <p className="mt-6 font-serif text-xl italic text-cream/70 sm:text-2xl">
+            {siteConfig.slogan}
+          </p>
+          <a
+            href="#rezervacija"
+            className="mt-9 inline-flex items-center gap-2 rounded-2xl border border-cream/30 px-7 py-3 text-sm font-medium text-cream transition-colors hover:border-cream/60 hover:bg-cream/5"
+          >
+            Rezervišite boravak
+          </a>
+        </div>
+
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">

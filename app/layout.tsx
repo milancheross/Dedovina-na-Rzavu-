@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond } from "next/font/google";
 
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SmoothScroll } from "@/components/common/SmoothScroll";
 import "./globals.css";
 
 const inter = Inter({
@@ -116,6 +117,7 @@ export default function RootLayout({
         >
           Preskoči na sadržaj
         </a>
+        <SmoothScroll />
         {children}
         <JsonLd />
       </body>
