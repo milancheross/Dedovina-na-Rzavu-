@@ -85,7 +85,7 @@ export function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-40 pt-28 sm:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-10 pt-28 sm:px-8 lg:pb-40">
         <p className="hero-sub mb-5 text-sm font-medium uppercase tracking-[0.3em] text-cream/80">
           {siteConfig.address.village} · Reka Rzav · Est. {siteConfig.established}
         </p>
@@ -120,8 +120,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Floating booking widget */}
-      <div className="hero-widget absolute inset-x-0 bottom-0 z-20 px-6 pb-8 sm:px-8">
+      {/* Booking widget — in normal flow on mobile, floating over the hero on desktop */}
+      <div className="hero-widget relative z-20 w-full px-6 pb-8 sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0">
         <div className="mx-auto max-w-5xl">
           <BookingWidget />
         </div>
