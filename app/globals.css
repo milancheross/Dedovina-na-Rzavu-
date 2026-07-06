@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn tokens mapped to the brand palette (HSL channels) */
+    --background: 42 33% 95%; /* Warm White */
+    --foreground: 140 21% 23%; /* Forest Green */
+
+    --card: 42 33% 95%;
+    --card-foreground: 140 21% 23%;
+
+    --popover: 42 33% 95%;
+    --popover-foreground: 140 21% 23%;
+
+    --primary: 140 21% 23%; /* Forest */
+    --primary-foreground: 42 33% 95%;
+
+    --secondary: 40 20% 88%;
+    --secondary-foreground: 140 21% 23%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 140 10% 40%;
+
+    --accent: 189 24% 47%; /* River Blue */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 12% 82%;
+    --input: 140 12% 80%;
+    --ring: 189 24% 47%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Consistent, on-brand focus outline */
+  :focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    @apply bg-river/30 text-forest;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
