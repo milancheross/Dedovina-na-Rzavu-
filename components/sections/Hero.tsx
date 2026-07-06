@@ -102,8 +102,12 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="hero-sub mt-6 max-w-xl text-lg text-cream/85 sm:text-xl">
-          Doživite odmor na najčistijoj reci u Srbiji.
+        <p className="hero-sub mt-6 max-w-xl font-serif text-2xl italic text-cream/90 sm:text-3xl">
+          {siteConfig.slogan}
+        </p>
+
+        <p className="hero-sub mt-3 max-w-xl text-base text-cream/75 sm:text-lg">
+          Ovde vas neće probuditi automobili. Samo zvuk reke.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">

@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    /* shadcn tokens mapped to the brand palette (HSL channels) */
-    --background: 42 33% 95%; /* Warm White */
-    --foreground: 140 21% 23%; /* Forest Green */
+    /* shadcn tokeni mapirani na brend paletu (HSL kanali) */
+    --background: 40 24% 96%; /* Warm White #F8F6F2 */
+    --foreground: 149 31% 20%; /* Forest Green #234232 */
 
-    --card: 42 33% 95%;
-    --card-foreground: 140 21% 23%;
+    --card: 40 24% 96%;
+    --card-foreground: 149 31% 20%;
 
-    --popover: 42 33% 95%;
-    --popover-foreground: 140 21% 23%;
+    --popover: 40 24% 96%;
+    --popover-foreground: 149 31% 20%;
 
-    --primary: 140 21% 23%; /* Forest */
-    --primary-foreground: 42 33% 95%;
+    --primary: 149 31% 20%; /* Forest */
+    --primary-foreground: 40 24% 96%;
 
-    --secondary: 40 20% 88%;
-    --secondary-foreground: 140 21% 23%;
+    --secondary: 120 13% 88%; /* svetli moss ton */
+    --secondary-foreground: 149 31% 20%;
 
-    --muted: 40 20% 90%;
-    --muted-foreground: 140 10% 40%;
+    --muted: 40 18% 90%;
+    --muted-foreground: 149 12% 38%;
 
-    --accent: 189 24% 47%; /* River Blue */
+    --accent: 201 42% 50%; /* River Blue #4A8FB5 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 140 12% 82%;
-    --input: 140 12% 80%;
-    --ring: 189 24% 47%;
+    --border: 120 10% 84%;
+    --input: 120 10% 80%;
+    --ring: 201 42% 50%;
 
-    --radius: 0.75rem;
+    --radius: 1rem; /* zaobljenje 16px */
   }
 }
 

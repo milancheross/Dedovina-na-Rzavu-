@@ -18,24 +18,29 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Brand palette
+        // Brand palette — "Dedovina na Rzavu 1952"
         forest: {
-          DEFAULT: "#2F4739", // Forest Green
-          dark: "#1E2E24", // Dark Green
-          deep: "#16211A",
+          DEFAULT: "#234232", // Forest Green (primary)
+          dark: "#1A3327", // tamnija varijanta
+          deep: "#12211A", // najtamnija za overlay-e
+        },
+        moss: {
+          DEFAULT: "#4D6A4A", // Moss Green (secondary)
+          light: "#6E8A6B",
         },
         river: {
-          DEFAULT: "#5C8A93", // River Blue
-          light: "#8FB4BB",
+          DEFAULT: "#4A8FB5", // River Blue (accent)
+          light: "#7FB4D3",
         },
         wood: {
-          DEFAULT: "#8B6F4E", // Wood Brown accent
-          light: "#B79A75",
+          DEFAULT: "#8B6B47", // Wood Brown (detalji)
+          light: "#B08E68",
         },
         cream: {
-          DEFAULT: "#F6F3EC", // Warm White
-          dark: "#ECE7DB",
+          DEFAULT: "#F8F6F2", // Warm White (pozadina)
+          dark: "#EDE9E1",
         },
+        ink: "#1A1A1A", // tamna
         // shadcn tokens
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

@@ -8,6 +8,7 @@ export const siteConfig = {
   name: "Dedovina na Rzavu 1952",
   shortName: "Dedovina na Rzavu",
   tagline: "Mir. Reka. Priroda.",
+  slogan: "Gde priroda priča svoju priču.",
   description:
     "Premijum kuća za odmor na najčistijoj reci u Srbiji. Privatna plaža, kristalno čista voda i potpuni mir na obali Rzava kod Arilja.",
   // Update to the real production domain before launch.

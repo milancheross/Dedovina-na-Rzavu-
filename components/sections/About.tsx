@@ -67,6 +67,12 @@ export function About() {
               </div>
             </Reveal>
 
+            <Reveal delay={0.15}>
+              <blockquote className="mt-8 border-l-2 border-river pl-5 font-serif text-xl italic text-forest/80">
+                „Ponesite knjigu. Ostalo ćete pronaći ovde.”
+              </blockquote>
+            </Reveal>
+
             <Reveal delay={0.2}>
               <ul className="mt-8 grid grid-cols-2 gap-4">
                 {highlights.map(({ icon: Icon, label }) => (

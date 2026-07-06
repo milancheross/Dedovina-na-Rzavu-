@@ -17,7 +17,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "linear-gradient(135deg, #16211A 0%, #2F4739 55%, #5C8A93 140%)",
+            "linear-gradient(135deg, #12211A 0%, #234232 55%, #4A8FB5 140%)",
           padding: "72px",
           fontFamily: "serif",
         }}
@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
             fontSize: 26,
             letterSpacing: 8,
             textTransform: "uppercase",
-            color: "#8FB4BB",
+            color: "#7FB4D3",
           }}
         >
           Kruščica · Reka Rzav · Est. 1952
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               display: "flex",
               fontSize: 128,
               lineHeight: 1,
-              color: "#F6F3EC",
+              color: "#F8F6F2",
               fontWeight: 600,
             }}
           >
@@ -63,12 +63,12 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            color: "#F6F3EC",
+            color: "#F8F6F2",
             fontSize: 32,
           }}
         >
           <div style={{ display: "flex" }}>Dedovina na Rzavu 1952</div>
-          <div style={{ display: "flex", color: "#8FB4BB", fontSize: 28 }}>
+          <div style={{ display: "flex", color: "#7FB4D3", fontSize: 28 }}>
             Privatna plaža · Priroda · Mir
           </div>
         </div>
